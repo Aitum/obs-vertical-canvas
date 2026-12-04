@@ -6243,8 +6243,9 @@ obs_encoder_t *CanvasDock::GetStreamVideoEncoder()
 						auto enc = obs_output_get_video_encoder2(streaming_output, idx);
 						if (enc && obs_encoder_active(enc) &&
 						    obs_encoder_video(enc) == obs_canvas_get_video(canvas)) {
+							video_encoder = obs_encoder_get_ref(enc);
 							obs_output_release(streaming_output);
-							return obs_encoder_get_ref(enc);
+							return video_encoder;
 						}
 					}
 					obs_output_release(streaming_output);
@@ -6338,7 +6339,7 @@ obs_encoder_t *CanvasDock::GetStreamVideoEncoder()
 	if (!video_encoder && useRecordEncoder && replayOutput) {
 		auto re = obs_output_get_video_encoder(replayOutput);
 		if (re && strcmp(enc_id, obs_encoder_get_id(re)) == 0) {
-			video_encoder = re;
+			video_encoder = obs_encoder_get_ref(re);
 		}
 	}
 	if (!video_encoder) {
