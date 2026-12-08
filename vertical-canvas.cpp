@@ -6409,8 +6409,10 @@ obs_encoder_t *CanvasDock::GetRecordVideoEncoder()
 		video_encoder = obs_video_encoder_create(enc_id, "vertical_canvas_record_video_encoder", nullptr, nullptr);
 	}
 
-	obs_encoder_update(video_encoder, settings);
-	obs_data_release(settings);
+	if (settings) {
+		obs_encoder_update(video_encoder, settings);
+		obs_data_release(settings);
+	}
 
 	if (!record_advanced_settings) {
 		obs_output_t *main_output = obs_frontend_get_replay_buffer_output();
