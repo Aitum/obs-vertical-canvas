@@ -102,6 +102,17 @@ function Package {
     }
     Compress-Archive -Force @CompressArgs
 
+    Copy-Item -Path "${ProjectRoot}/release/${Configuration}/${ProductName}/bin/64bit" -Destination "${ProjectRoot}/release/Package-OBS33/plugins/${ProductName}" -Recurse
+    Copy-Item -Path "${ProjectRoot}/release/${Configuration}/${ProductName}/data" -Destination "${ProjectRoot}/release/Package-OBS33/plugins/${ProductName}/data" -Recurse
+
+    $CompressArgs = @{
+        Path = (Get-ChildItem -Path "${ProjectRoot}/release/Package-OBS33" -Exclude "${OutputName}*.*")
+        CompressionLevel = 'Optimal'
+        DestinationPath = "${ProjectRoot}/release/${OutputName}-OBS33.zip"
+        Verbose = ($Env:CI -ne $null)
+    }
+    Compress-Archive -Force @CompressArgs
+
     Log-Group
 }
 
